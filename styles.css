@@ -1,0 +1,83 @@
+:root {
+  --white: #ffffff;
+  --bg-paper: #f4f1ea;
+  --accent: #e63946;
+  --shadow: rgba(0, 0, 0, 0.15);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-paper);
+  font-family: "Courier New", Courier, monospace; /* Fuente tipo máquina de escribir */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.slider-container {
+  width: 100%;
+  max-width: 600px;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* Efecto Polaroid */
+.polaroid {
+  width: 100%; /* Que ocupe el ancho del slide */
+  background: var(--white);
+  padding: 15px 15px 60px 15px;
+  box-shadow: 0 10px 30px var(--shadow);
+  transform: rotate(-2deg);
+  transition: all 1.0s ease;
+  user-select: none; /* Evita que al arrastrar se seleccione la imagen */
+}
+.swiper {
+  width: 100%;
+  height: auto;
+  overflow: hidden; /* CRUCIAL para que no se vean todas en fila */
+  position: relative;
+}
+.swiper-slide {
+  width: 320px; /* Un poco más ancho para que luzca la polaroid */
+  height: auto;
+  display: flex; /* Centra la polaroid dentro del slide */
+  justify-content: center;
+  align-items: center;
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 1 / 1; /* Cuadrado clásico de Polaroid */
+  object-fit: cover;
+  display: block;
+  border: 1px solid #eee;
+}
+
+.caption {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+/* Custom Swiper Buttons */
+.swiper-button-next,
+.swiper-button-prev {
+  color: var(--accent);
+}
+
+.swiper-pagination-bullet-active {
+  background: var(--accent);
+}
+
+/* Mobile Friendly */
+@media (max-width: 480px) {
+  .polaroid {
+    padding: 10px 10px 40px 10px;
+  }
+}
